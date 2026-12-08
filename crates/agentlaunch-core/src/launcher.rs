@@ -174,6 +174,7 @@ impl Launcher {
         }
 
         let plan = Self::build_plan(config, agent, opts)?;
+        crate::shortcut::refresh_cached_icon_if_present(&plan.agent_id, &plan.executable);
 
         // Electron apps enforce a single-instance lock; warn or restart if already running.
         let mut killed_pids = Vec::new();
